@@ -1,0 +1,148 @@
+# Kubernetes with Kind & kubectl – Command Log and Explanation
+
+This markdown document outlines a step-by-step local Kubernetes setup using Kind and kubectl, with concise one-liner explanations for each command executed.
+
+
+`[ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.29.0/kind-linux-amd64`  
+Download Kind binary for Linux x86_64.
+
+`chmod +x ./kind`  
+Make the Kind binary executable.
+
+`ls`  
+Verify Kind is now executable.
+
+`sudo mv ./kind /usr/local/bin/kind`  
+Move Kind to a system-wide path.
+
+`kind`  
+Test the Kind command.
+
+`echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check`  
+Verify the kubectl binary checksum.
+
+`kubectl`  
+Check if kubectl is executable.
+
+`sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl`  
+Install kubectl with proper permissions.
+
+`chmod +x kubectl`  
+Make kubectl executable.
+
+`mkdir -p ~/.local/bin`  
+Create a local bin directory.
+
+`mv ./kubectl ~/.local/bin/kubectl`  
+Move kubectl to the local bin directory.
+
+`ls`  
+Verify the move.
+
+`rm kubectl.sha256`  
+Clean up the SHA checksum file.
+
+`ls`  
+Confirm cleanup.
+
+`kubectl version --client`  
+Check kubectl client version.
+
+`kubectl version`  
+Check kubectl client and server version.
+
+`kind --version`  
+Verify Kind installation.
+
+`kind create cluster --name=my-cluster`  
+Create a Kind cluster named "my-cluster".
+
+`kind get cluster`  
+Incorrect command (should be `clusters`), trying to list clusters.
+
+`kind get clusters`  
+List existing Kind clusters.
+
+`ls`  
+View files in the current directory.
+
+`docker ps`  
+Check Docker containers launched by Kind.
+
+`kubectl get nodes`  
+List Kubernetes nodes in the cluster.
+
+`kind delete cluster --name=my-cluster`  
+Delete the cluster.
+
+`kind get clusters`  
+Verify the cluster was deleted.
+
+`mkdir k8s-practice`  
+Create a project directory.
+
+`cd k8s-practice/`  
+Change into the project directory.
+
+`ls`  
+List contents (empty at this stage).
+
+`vim config.yml`  
+Create and edit a custom cluster configuration.
+
+`kind create cluster --name=my-cluster --config=config.yml`  
+Create a Kind cluster using a config file.
+
+`kubectl get nodes`  
+Confirm nodes are ready in the new cluster.
+
+`kubectl get pods`  
+Check for running pods (should be none).
+
+`kubectl get ns`  
+List Kubernetes namespaces.
+
+`kubectl create ns dev`  
+Create a new namespace called "dev".
+
+`kubectl get ns`  
+Confirm "dev" namespace was created.
+
+`kubectl delete ns dev`  
+Delete the "dev" namespace.
+
+`kubectl get ns`  
+Ensure namespace was deleted.
+
+`kubectl run pod --name=nginx --image=nginx`  
+Invalid syntax (includes extra `pod`).
+
+`kubectl run nginx --image=nginx`  
+Correct syntax to deploy a pod with the nginx image.
+
+`kubectl get pods`  
+Confirm nginx pod is running.
+
+`kubectl describe pod/nginx`  
+View detailed info about the nginx pod.
+
+`kind delete cluster --name=my-cluster`  
+Tear down the cluster.
+
+`kind get cluster`  
+Incorrect command (should be plural again).
+
+`kubectl get cluster`  
+Invalid resource type (`cluster` isn't valid in this context).
+
+`docker ps`  
+Verify all containers were removed.
+
+`history`  
+View command history (used to generate this document).
+
+---
+
+## Summary
+
+This setup demonstrates a full local Kubernetes cluster lifecycle using Docker, Kind, and kubectl. It covers installation, validation, custom configuration, namespace and pod operations, and proper cleanup.
